@@ -14,7 +14,7 @@ $top=collect($open)->sortByDesc('amount')->first();
 $sim=$data['simulation']??null;
 @endphp
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#152638"><title>Business Workflow Demo | Interactive Business Suite</title><link rel="stylesheet" href="{{asset('demo.css')}}"><script defer src="{{asset('demo.js')}}"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#152638"><title>Business Workflow Demo | Interactive Business Suite</title><link rel="stylesheet" href="{{asset('demo-v2.css')}}"><script defer src="{{asset('demo-v2.js')}}"></script></head>
 <body>
 <a class="skip" href="#main">Skip to workspace</a>
 <aside class="sidebar">
