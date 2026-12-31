@@ -1,22 +1,26 @@
-# Business Workflow Demo (Laravel 12)
-An independent, fictional CRM demo for prospects. No production credentials, real client data or third-party keys are included.
+# Business Workflow Demo — Laravel 12
 
-## Install locally (PHP 8.2+ and Composer)
-1. Extract the ZIP, open a terminal in the Business_Demo directory.
+A reusable, fictional demonstration of business technology solutions. It shows a complete enquiry-to-follow-up workflow without sharing production credentials or client data.
+
+## Features
+- Four industry workspaces: digital agency, travel agency, healthcare and retail/ecommerce.
+- Dynamic dashboard, opportunity value chart and visual Kanban pipeline. Drag a card or use its accessible stage selector.
+- Enquiry capture with automated follow-up creation, role simulation and a printable quotation preview.
+- Automation lab: a simulated website payload creates a lead and task through the real Laravel backend.
+- Interactive workload savings estimate and predefined, rules-based business assistant. No live AI or external integration.
+- Guided tour, session-specific JSON endpoint, activity log and reset.
+
+## Run locally
+PHP 8.2+ and Composer are required.
+
+1. Clone the repository or extract the source.
 2. Run composer install.
-3. Copy .env.example to .env.
-4. Run php artisan key:generate.
-5. Run php artisan serve.
-6. Open http://127.0.0.1:8000/ .
+3. Copy .env.example to .env and run php artisan key:generate.
+4. Run php artisan serve and open http://127.0.0.1:8000/.
+5. Run php artisan test --filter=DemoWorkflowTest for the functional tests.
 
-## Demonstration
-- Add a fictional company enquiry. A qualification task is created automatically.
-- Change its stage to Qualified, Proposal, Won or Lost.
-- Complete or reopen tasks and watch counts update.
-- Apply Viewer to demonstrate write restrictions; apply Manager to return.
-- Open the JSON endpoint to view session-specific data.
-- Reset demo restores sample records.
-Role switching is intentionally available to every visitor for demonstration only, not production authentication. Data is stored in the isolated server-side session, not a shared CRM database. The JSON endpoint is a sample read-only endpoint, not an externally integrated API. No email, WhatsApp or payment calls occur. Do not enter personal or confidential information.
+## Demo privacy
+Data is isolated in a server-side session, not a shared CRM database. Role switching is deliberately available to every visitor to demonstrate read-only vs manager controls; it is not production authentication. All names and amounts are fictional. Do not enter real client, patient or confidential information. External integrations, messages, payments and AI services are not called.
 
-## Before public hosting
-Host this separately from any client systems, on a dedicated HTTPS demo domain or subdomain. Use public/ as the host document root, generate a unique APP_KEY, set APP_ENV=production, APP_DEBUG=false, APP_URL to the HTTPS URL and SESSION_SECURE_COOKIE=true. Leave CACHE_STORE=file, SESSION_DRIVER=file, QUEUE_CONNECTION=sync and MAIL_MAILER=array. Ensure storage and bootstrap/cache are writable by the app. Configure web server request limits and periodic session cleanup; do not enable access to the project root, storage or .env. Test two independent browser sessions and review public hosting security before sending the URL to prospects.
+## Public deployment
+Use a dedicated HTTPS demo domain. Generate a separate APP_KEY, set APP_ENV=production, APP_DEBUG=false, APP_URL to the HTTPS URL, SESSION_SECURE_COOKIE=true, CACHE_STORE=file, SESSION_DRIVER=file, QUEUE_CONNECTION=sync and MAIL_MAILER=array. Protect .env, internal code, vendor and storage from direct HTTP access (prefer a public/ document root). Ensure storage and bootstrap/cache are writable. Review public hosting security, independent browser-session isolation and rate limits before sharing.
